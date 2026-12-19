@@ -166,41 +166,60 @@
 		</dependency>
     </dependencies>
      <build>
-        <plugins>
-            <plugin>
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-maven-plugin</artifactId>
-                <version>9.2.11.v20150529</version>
-                <configuration>
-                    <scanIntervalSeconds>10</scanIntervalSeconds>
-                    <webApp>
-                        <contextPath>/</contextPath>
-                    </webApp>
-                </configuration>
-            </plugin>
-		<!-- CODE COVERAGE -->
- 		    <plugin>
- 		        <groupId>org.jacoco</groupId>
- 		        <artifactId>jacoco-maven-plugin</artifactId>
- 		        <version>0.7.2.201409121644</version>
- 		        <executions>
- 		            <execution>
- 		                <id>jacoco-initialize</id>
- 		                <phase>process-resources</phase>
- 		                <goals>
- 		                    <goal>prepare-agent</goal>
- 		                </goals>
- 		            </execution>
- 		            <execution>
- 		                <id>jacoco-site</id>
- 		                <phase>post-integration-test</phase>
- 		                <goals>
- 		                    <goal>report</goal>
- 		                </goals>
- 		            </execution>
- 		        </executions>
- 		</plugin>
+        
+		<plugins>
 		
-        </plugins>
+		    <!-- Jetty Maven Plugin -->
+		    <plugin>
+		        <groupId>org.eclipse.jetty</groupId>
+		        <artifactId>jetty-maven-plugin</artifactId>
+		        <version>9.2.11.v20150529</version>
+		        <configuration>
+		            <scanIntervalSeconds>10</scanIntervalSeconds>
+		            <webApp>
+		                <contextPath>/</contextPath>
+		            </webApp>
+		        </configuration>
+		    </plugin>
+		
+		    <!-- JaCoCo Code Coverage -->
+		    <plugin>
+		        <groupId>org.jacoco</groupId>
+		        <artifactId>jacoco-maven-plugin</artifactId>
+		        <version>0.8.12</version>
+		        <executions>
+		            <execution>
+		                <id>jacoco-initialize</id>
+		                <phase>process-resources</phase>
+		                <goals>
+		                    <goal>prepare-agent</goal>
+		                </goals>
+		            </execution>
+		            <execution>
+		                <id>jacoco-site</id>
+		                <phase>post-integration-test</phase>
+		                <goals>
+		                    <goal>report</goal>
+		                </goals>
+		            </execution>
+		        </executions>
+		    </plugin>
+		
+		    <!-- Maven Surefire Plugin -->
+		    <plugin>
+		        <groupId>org.apache.maven.plugins</groupId>
+		        <artifactId>maven-surefire-plugin</artifactId>
+		        <version>3.2.5</version>
+		    </plugin>
+		
+		    <!-- Maven WAR Plugin -->
+		    <plugin>
+		        <groupId>org.apache.maven.plugins</groupId>
+		        <artifactId>maven-war-plugin</artifactId>
+		        <version>3.4.0</version>
+		    </plugin>
+		
+		</plugins>
+
     </build>
 </project>
